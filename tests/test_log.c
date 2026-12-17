@@ -1,10 +1,9 @@
 #include "test.h"
+#include "util/clock.h"
 #include "util/log.h"
 
 #include <stdio.h>
 #include <string.h>
-
-#define STAMP_LEN 20 /* "yyyy-mm-dd hh:mm:ss " */
 
 static size_t read_file(const char *path, char *buf, size_t n) {
     FILE *f = fopen(path, "rb");
@@ -20,33 +19,22 @@ static size_t read_file(const char *path, char *buf, size_t n) {
     return len;
 }
 
-/* Replaces every digit with 'd', so the test does not depend on the real time. */
-static void mask_digits(char *s, size_t n) {
-    size_t i;
-
-    for (i = 0; i < n && s[i] != '\0'; i++) {
-        if (s[i] >= '0' && s[i] <= '9') {
-            s[i] = 'd';
-        }
-    }
-}
-
 TEST(appends_one_stamped_line_per_error) {
-    const char *expected = "dddd-dd-dd dd:dd:dd cannot open ORD202612.DAT (2)\n"
-                           "dddd-dd-dd dd:dd:dd second\n";
-    const size_t second_line = STAMP_LEN + strlen("cannot open ORD202612.DAT (2)\n");
+    const char *expected = "2026-12-17 14:41:05 cannot open ORD202612.DAT (2)\n"
+                           "2027-01-01 00:00:09 second\n";
     char dir[TEST_PATH_MAX];
     char text[256];
 
     ASSERT_TRUE(test_tmpdir("log", dir));
     log_set_path("tests/tmp/log/FFS.LOG");
+    clock_set_fixed(20261217, 144105);
     log_error("cannot open %s (%d)", "ORD202612.DAT", 2);
+    clock_set_fixed(20270101, 9);
     log_error("second");
+    clock_clear_fixed();
     log_set_path("");
 
     ASSERT_EQ_INT(strlen(expected), read_file("tests/tmp/log/FFS.LOG", text, sizeof(text)));
-    mask_digits(text, STAMP_LEN);
-    mask_digits(text + second_line, STAMP_LEN);
     ASSERT_EQ_STR(expected, text);
     ASSERT_TRUE(test_rmdir(dir));
 }

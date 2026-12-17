@@ -79,9 +79,9 @@ CLAUDE.md states the chosen toolchain.
 - [x] `money`: `money_format(int32_t cents, char *buf, size_t n)` gives `"1 284.60"` (space as thousands separator);
       `money_parse("20", &c)`, `("20.5")`, `("20.50")` all OK; `("abc")`, `("-1")`, `("20.555")` give FFS_ERR_INVALID;
       `money_vat_included(total, bps)` with round half up.
-- [ ] `datetime`: pack/unpack, `dt_is_valid_date`, `dt_add_days(yyyymmdd, n)` (month/leap-year aware),
+- [x] `datetime`: pack/unpack, `dt_is_valid_date`, `dt_add_days(yyyymmdd, n)` (month/leap-year aware),
       `dt_minutes_between(d1,t1,d2,t2)`, `dt_format_date` (`DD.MM.YYYY`), `dt_parse_date`, `dt_days_in_month`.
-- [ ] `clock`: `clock_now(&date,&time)` using `time()`/`localtime()`. `clock_set_fixed(d,t)` / `clock_clear_fixed()`.
+- [x] `clock`: `clock_now(&date,&time)` using `time()`/`localtime()`. `clock_set_fixed(d,t)` / `clock_clear_fixed()`.
 - [ ] `codec`: put/get u8, u16, u32, i32 (LE), `codec_put_str(buf,&pos,s,N)` / `codec_get_str`.
 - [x] `strutil`: `str_copy` (always NUL-terminates), `str_pad_right`, `str_center`, `str_truncate_ellipsis`.
 - [x] `log`: `log_error(fmt, ...)` appends `yyyy-mm-dd hh:mm:ss message` to `DATA/FFS.LOG`.
@@ -221,3 +221,5 @@ CSV export of reports · multi-terminal over a shared network drive with record 
 | 2026-12-17 | The thousands separator is always a space, not configurable | No story or `FFS.INI` key asks for it |
 | 2026-12-17 | `money_parse` rejects `"20."`, `".5"` and spaces inside the number | Simplest strict rule; a mistyped amount must never be guessed |
 | 2026-12-17 | `money_format` writes an empty string if the buffer is too small | A cut-off amount would look like a different, valid one |
+| 2026-12-17 | `dt_parse_date` / `dt_parse_month` need the exact shape `DD.MM.YYYY` / `MM.YYYY` with leading zeros; years 1000-9999 | Simplest rule; keeps every packed date 8 digits long |
+| 2026-12-17 | `dt_minutes_between` uses wall-clock time and ignores daylight-saving changes | Records store local time only; affects one hour on two nights a year |

@@ -46,13 +46,13 @@ As the developer, I want packed `yyyymmdd`/`hhmmss` dates and a clock I can free
 so that ticket resets, month changes and waiting times are tested without waiting for midnight.
 
 **Acceptance criteria**
-- [ ] AC1: `dt_pack_date(y,m,d)`, `dt_unpack_date`, and the same for time. `dt_is_valid_date` rejects `20260230` and `20250229`, and accepts `20280229`.
-- [ ] AC2: `dt_add_days(20261231, 1)` gives `20270101`, `dt_add_days(20270301, -1)` gives `20270228` and `dt_days_in_month(2028, 2)` gives 29.
-- [ ] AC3: `dt_minutes_between(20261217, 235500, 20261218, 000500)` gives 10.
-- [ ] AC4: `dt_format_date(20261217)` gives `"17.12.2026"`. `dt_parse_date("17.12.2026")` works and `"32.12.2026"` gives `FFS_ERR_INVALID`. `dt_parse_month("12.2026")` gives `202612`.
-- [ ] AC5: `clock_now(&date, &time)` returns local time. **Given** `clock_set_fixed(20261217, 144100)`, **then** `clock_now` returns exactly that until `clock_clear_fixed()`.
-- [ ] AC6: `dt_weekday`/`dt_hour` helpers are added only if a later story needs them. No speculative code.
-- [ ] AC7: Tests in `test_datetime.c` and `test_clock.c`.
+- [x] AC1: `dt_pack_date(y,m,d)`, `dt_unpack_date`, and the same for time. `dt_is_valid_date` rejects `20260230` and `20250229`, and accepts `20280229`.
+- [x] AC2: `dt_add_days(20261231, 1)` gives `20270101`, `dt_add_days(20270301, -1)` gives `20270228` and `dt_days_in_month(2028, 2)` gives 29.
+- [x] AC3: `dt_minutes_between(20261217, 235500, 20261218, 000500)` gives 10.
+- [x] AC4: `dt_format_date(20261217)` gives `"17.12.2026"`. `dt_parse_date("17.12.2026")` works and `"32.12.2026"` gives `FFS_ERR_INVALID`. `dt_parse_month("12.2026")` gives `202612`.
+- [x] AC5: `clock_now(&date, &time)` returns local time. **Given** `clock_set_fixed(20261217, 144100)`, **then** `clock_now` returns exactly that until `clock_clear_fixed()`.
+- [x] AC6: `dt_weekday`/`dt_hour` helpers are added only if a later story needs them. No speculative code.
+- [x] AC7: Tests in `test_datetime.c` and `test_clock.c`.
 
 ---
 
