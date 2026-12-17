@@ -52,11 +52,12 @@ FastFoodSys/
 |   |   |-- store.h          the storage INTERFACE (struct of function pointers)
 |   |   |-- store_file.c     flat-file backend (default)
 |   |   |-- recfile.c/.h     generic fixed-record file: open/validate/append/read/update
+|   |   |-- record.c/.h      menu/sequence/order structs <-> record bytes
 |   |   `-- store_odbc.c     OPTIONAL MSSQL backend (Phase 8, compiled only with FFS_ODBC=1)
 |   |-- core/
 |   |   |-- types.h          MenuItem, OrderLine, Order, enums, limits
 |   |   |-- menu.c/.h        load menu, lookup by id/category
-|   |   |-- menu_seed.c      default menu table
+|   |   |-- menu_seed.c/.h   default menu table
 |   |   |-- cart.c/.h        in-memory order building
 |   |   |-- payment.c/.h     cash/card validation, finalise order
 |   |   |-- tracking.c/.h    state machine, open-order queries
@@ -85,7 +86,7 @@ FastFoodSys/
     |-- test_main.c          runs all suites
     |-- test_result.c  test_strutil.c  test_log.c  test_clock.c
     |-- test_money.c  test_datetime.c  test_codec.c
-    |-- test_recfile.c  test_store_file.c
+    |-- test_recfile.c  test_record.c  test_store_file.c
     |-- test_cart.c  test_payment.c  test_tracking.c
     `-- test_stats.c  test_report.c
 ```
@@ -100,6 +101,7 @@ Runtime folders, created next to the executable or under `DATA_DIR` from config:
 #define FFS_MAX_LINES        16
 #define FFS_MAX_QTY          20
 #define FFS_NAME_LEN         24   /* incl. NUL -> 23 visible chars */
+#define FFS_MAX_PRICE        99999 /* 999.99 */
 
 typedef enum { CAT_BURGER = 1, CAT_DRINK = 2, CAT_DESSERT = 3 } Category;
 typedef enum { ST_PAID = 1, ST_PREPARING = 2, ST_READY = 3,

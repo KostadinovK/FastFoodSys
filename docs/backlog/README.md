@@ -63,7 +63,7 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 | 6 | US-006 | Dates, times and an injectable clock | E1 | Enabler | S | 004 | DONE | 2026-12-17 |
 | 7 | US-007 | Binary codec (little-endian) | E1 | Enabler | XS | 004 | DONE | 2026-12-17 |
 | 8 | US-008 | Generic fixed-record file (recfile) | E2 | Enabler | M | 006, 007 | DONE | 2026-12-17 |
-| 9 | US-009 | Menu file with first-run seed | E2 | Feature | S | 008 | TODO | |
+| 9 | US-009 | Menu file with first-run seed | E2 | Feature | S | 008 | DONE | 2026-12-17 |
 | 10 | US-010 | Order and ticket numbering (SEQ.DAT) | E2 | Feature | S | 008 | TODO | |
 | 11 | US-011 | Order record encode/decode (568 bytes) | E2 | Enabler | S | 007 | TODO | |
 | 12 | US-012 | Monthly order files: append and scan | E2 | Enabler | M | 008, 011 | TODO | |

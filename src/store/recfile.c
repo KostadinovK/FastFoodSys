@@ -47,33 +47,78 @@ static uint64_t record_offset(const RecFile *rf, uint32_t index) {
     return HEADER_SIZE + (uint64_t)index * rf->rec_size;
 }
 
-/* Writes an empty file under a temporary name (MENU.DAT: MENU.DA$) and renames it, so a
- * half-made data file can never exist. */
-static FfsResult create_file(const char *path, const char *magic, uint16_t rec_size) {
+/* Makes the name of a helper file next to path by changing its last letter, so
+ * MENU.DAT gives MENU.DA$ or MENU.DA~. */
+static FfsResult sibling_path(char *out, const char *path, char last) {
+    if (path[0] == '\0' || str_copy(out, PATH_SIZE, path)) {
+        return FFS_ERR_IO;
+    }
+    out[strlen(out) - 1] = last;
+    return FFS_OK;
+}
+
+/* Writes a complete file with count records to path, overwriting whatever was there. */
+static FfsResult write_whole_file(const char *path, const char *magic, uint16_t rec_size,
+                                  const uint8_t *records, uint32_t count) {
     uint8_t header[HEADER_SIZE] = {0};
-    char temp_path[PATH_SIZE];
     size_t pos = MAGIC_SIZE;
     FfsResult result;
     FILE *fp;
 
-    if (path[0] == '\0' || str_copy(temp_path, sizeof(temp_path), path)) {
-        return FFS_ERR_IO;
-    }
-    temp_path[strlen(temp_path) - 1] = '$';
-
     memcpy(header, magic, MAGIC_SIZE);
     codec_put_u16(header, &pos, FILE_VERSION);
     codec_put_u16(header, &pos, rec_size);
+    codec_put_u32(header, &pos, count);
 
-    fp = open_unbuffered(temp_path, "wb");
+    fp = open_unbuffered(path, "wb");
     if (fp == NULL) {
         return FFS_ERR_IO;
     }
     result = write_at(fp, 0, header, sizeof(header));
-    if (fclose(fp) != 0 || result != FFS_OK) {
+    if (result == FFS_OK && count > 0) {
+        result = write_at(fp, HEADER_SIZE, records, (size_t)count * rec_size);
+    }
+    if (fclose(fp) != 0) {
         return FFS_ERR_IO;
     }
-    return rename(temp_path, path) == 0 ? FFS_OK : FFS_ERR_IO;
+    return result;
+}
+
+FfsResult recfile_replace(const char *path, const char *magic, uint16_t rec_size,
+                          const uint8_t *records, uint32_t count) {
+    char new_path[PATH_SIZE];
+    char old_path[PATH_SIZE];
+    int had_file;
+
+    if (sibling_path(new_path, path, '$') != FFS_OK ||
+        sibling_path(old_path, path, '~') != FFS_OK ||
+        write_whole_file(new_path, magic, rec_size, records, count) != FFS_OK) {
+        return FFS_ERR_IO;
+    }
+    /* On Windows, rename never replaces a file, so the old one has to move out of the way. */
+    if (rename(new_path, path) == 0) {
+        return FFS_OK;
+    }
+    remove(old_path);
+    had_file = rename(path, old_path) == 0;
+    if (had_file && rename(new_path, path) == 0) {
+        return FFS_OK;
+    }
+    if (had_file) {
+        rename(old_path, path);
+    }
+    return FFS_ERR_IO;
+}
+
+/* Goes through a temporary name, so a half-made data file can never exist. */
+static FfsResult create_file(const char *path, const char *magic, uint16_t rec_size) {
+    char new_path[PATH_SIZE];
+
+    if (sibling_path(new_path, path, '$') != FFS_OK ||
+        write_whole_file(new_path, magic, rec_size, NULL, 0) != FFS_OK) {
+        return FFS_ERR_IO;
+    }
+    return rename(new_path, path) == 0 ? FFS_OK : FFS_ERR_IO;
 }
 
 static FfsResult check_header(FILE *fp, const char *magic, uint16_t rec_size,

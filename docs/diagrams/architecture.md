@@ -34,6 +34,7 @@ flowchart TB
         store_file["store_file.c<br/>flat .DAT files (default)"]
         store_odbc["store_odbc.c<br/>MSSQL via ODBC (optional)"]
         recfile["recfile.c<br/>fixed-record file I/O"]
+        record["record.c<br/>struct to record bytes"]
     end
 
     subgraph UTIL["Util  (src/util)"]
@@ -57,6 +58,7 @@ flowchart TB
     store_if -.implemented by.-> store_file
     store_if -.implemented by.-> store_odbc
     store_file --> recfile --> codec
+    store_file --> record --> codec
     CORE --> UTIL
     STORE --> UTIL
 
@@ -70,4 +72,5 @@ flowchart TB
 ```
 
 **Rules enforced by review:** `core/` and `store/` never include anything from `ui/` or `app/`.
+`store/` may include only the pure-data headers `core/types.h` and `core/menu_seed.h` from `core/`.
 Only `term_win32.c` includes `<windows.h>`. Only `store_odbc.c` includes `<sql.h>`.

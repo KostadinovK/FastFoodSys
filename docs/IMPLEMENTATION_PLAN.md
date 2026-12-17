@@ -96,7 +96,7 @@ CLAUDE.md states the chosen toolchain.
 - [ ] `store_file.c` implementing every `Store` function. Month-file routing by `paid_date`.
 - [ ] `order_update` and `order_get` use binary search by `order_id` (DATA_STORAGE §6).
 - [ ] `order_scan(from,to)` streams across month boundaries (e.g. 28.11 - 03.12).
-- [ ] `menu_seed.c`: the 14 items of FUNCTIONAL_SPEC §2. Seeding happens if `MENU.DAT` is missing.
+- [x] `menu_seed.c`: the 14 items of FUNCTIONAL_SPEC §2. Seeding happens if `MENU.DAT` is missing.
 - [ ] `SEQ.DAT` rebuild from `ORD*.DAT` max id when missing.
 
 **Accept (tests in `tests/tmp/`):**
@@ -225,3 +225,6 @@ CSV export of reports · multi-terminal over a shared network drive with record 
 | 2026-12-17 | `dt_minutes_between` uses wall-clock time and ignores daylight-saving changes | Records store local time only; affects one hour on two nights a year |
 | 2026-12-17 | `recfile_open` creates a file under a temporary name (`MENU.DA$`) and renames it, and only if the system says the file does not exist | A crash or full disk never leaves a half-made `.DAT` file, and an unreadable file is never overwritten |
 | 2026-12-17 | Record files are opened unbuffered | A failed write must not reach the disk later on close; 20 000 order reads still take well under 0.1 s |
+| 2026-12-17 | `store/` may include `core/types.h` and `core/menu_seed.h`, but no other core header | The store interface is written in terms of these types, and the store seeds the menu when it opens |
+| 2026-12-17 | All types of ARCHITECTURE §3 went into `core/types.h` in US-009, including `Order` | The full `Store` interface needs `Order` to compile |
+| 2026-12-17 | The menu is always saved as a whole file (`recfile_replace`), with a `MENU.DA~` backup | A power cut during the first run must not leave half a menu that is never seeded again |

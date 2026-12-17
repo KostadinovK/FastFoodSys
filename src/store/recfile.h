@@ -38,6 +38,12 @@ FfsResult recfile_write(RecFile *rf, uint32_t index, const uint8_t *buf);
  * or the power goes, the records already in the file are untouched. */
 FfsResult recfile_append(RecFile *rf, const uint8_t *buf);
 
+/* Creates or replaces a whole file at once, with count records stored one after another in
+ * records. The new file appears complete or not at all. A previous file is kept as a backup
+ * with '~' as its last letter (MENU.DA~). The file must not be open. */
+FfsResult recfile_replace(const char *path, const char *magic, uint16_t rec_size,
+                          const uint8_t *records, uint32_t count);
+
 /* Safe to call twice. */
 void recfile_close(RecFile *rf);
 

@@ -50,6 +50,7 @@ Static check : mingw32-make analyze (GCC static analyser, MinGW only)
 - **Pure C, standard library only**, plus `<windows.h>` **only** inside `src/ui/term_win32.c`
   (and `<sql.h>/<sqlext.h>` only inside the optional `src/store/store_odbc.c`).
 - Layering: `ui -> app -> core -> store -> util`. Lower layers never include higher layers.
+  Exception: `store/` may include the pure-data headers `core/types.h` and `core/menu_seed.h`.
   `core/` and `store/` must never print to the screen or read the keyboard.
 - **Money is `int32_t` cents.** No `float`/`double` anywhere in money paths.
 - **Never `fwrite`/`fread` a whole struct.** Use the codec helpers (`codec_put_u16` etc.) so the byte

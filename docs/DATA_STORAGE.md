@@ -55,6 +55,9 @@ All names are 8.3 compatible.
 | 4 | 4 | i32 | price (cents) |
 | 8 | 24 | char[24] | name |
 
+On read, an unknown category, an active flag above 1, a price outside 1..99999 or an empty name is
+`FFS_ERR_CORRUPT`.
+
 ### 4.3 Sequence record: 12 bytes
 
 | Off | Size | Type | Field |
@@ -120,6 +123,7 @@ A record is written in one `fwrite` call from a prepared buffer, so the window f
 - `file_size > 16 + count * size` is OK: trailing bytes from an interrupted append are ignored.
 - A new file is written as `*.DA$` (header only) and then renamed, so a half-made `.DAT` file never exists.
   A leftover `*.DA$` can be deleted safely.
+- Saving the menu replaces the whole file the same way and keeps the previous one as `MENU.DA~`.
 - Missing `MENU.DAT` means seed it. Missing `SEQ.DAT` means create it, after scanning all `ORD*.DAT`
   for the maximum `order_id` so IDs never repeat. A missing month file is created on the first append.
 

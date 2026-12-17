@@ -30,13 +30,13 @@ As Maria the cashier, I want the menu to be there the first time the till is swi
 so that I can start selling without any setup.
 
 **Acceptance criteria**
-- [ ] AC1: `core/types.h` defines `MenuItem`, `Category` and the limits from ARCHITECTURE §3. `store/store.h` declares the full `Store` vtable exactly as in ARCHITECTURE §4.2, and `store_file_create()` fills it. This story implements `open`, `close`, `menu_load` and `menu_save_all`. Every other function returns `FFS_ERR_INVALID` until its own story.
-- [ ] AC2: `menu_encode/menu_decode` produce exactly 32 bytes per DATA_STORAGE §4.2.
-- [ ] AC3: `core/menu_seed.c` contains the 14 items of FUNCTIONAL_SPEC §2 with exact names, ids and prices.
-- [ ] AC4: **Given** `DATA/MENU.DAT` does not exist, **when** the store opens, **then** it is created with the 14 seed items. **Given** it exists, **then** it is loaded unchanged and never re-seeded.
-- [ ] AC5: `store->menu_load` returns all items, including inactive ones. Over 64 items gives `FFS_ERR_FULL`.
-- [ ] AC6: The `--reseed` CLI flag is noted for US-026 and not built here.
-- [ ] AC7: Tests: seed on empty dir; load after restart equals seed; encode of item 102 matches a hard-coded 32-byte array.
+- [x] AC1: `core/types.h` defines `MenuItem`, `Category` and the limits from ARCHITECTURE §3. `store/store.h` declares the full `Store` vtable exactly as in ARCHITECTURE §4.2, and `store_file_create()` fills it. This story implements `open`, `close`, `menu_load` and `menu_save_all`. Every other function returns `FFS_ERR_INVALID` until its own story.
+- [x] AC2: `menu_encode/menu_decode` produce exactly 32 bytes per DATA_STORAGE §4.2.
+- [x] AC3: `core/menu_seed.c` contains the 14 items of FUNCTIONAL_SPEC §2 with exact names, ids and prices.
+- [x] AC4: **Given** `DATA/MENU.DAT` does not exist, **when** the store opens, **then** it is created with the 14 seed items. **Given** it exists, **then** it is loaded unchanged and never re-seeded.
+- [x] AC5: `store->menu_load` returns all items, including inactive ones. Over 64 items gives `FFS_ERR_FULL`.
+- [x] AC6: The `--reseed` CLI flag is noted for US-026 and not built here.
+- [x] AC7: Tests: seed on empty dir; load after restart equals seed; encode of item 102 matches a hard-coded 32-byte array.
 
 ---
 

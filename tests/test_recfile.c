@@ -6,6 +6,7 @@
 #define DIR_NAME "recfile"
 #define PATH "tests/tmp/recfile/TEST.DAT"
 #define TEMP_PATH "tests/tmp/recfile/TEST.DA$"
+#define BACKUP_PATH "tests/tmp/recfile/TEST.DA~"
 #define REC 4
 
 static char dir[TEST_PATH_MAX];
@@ -151,6 +152,44 @@ TEST(damaged_files_are_refused_and_left_alone) {
     ASSERT_TRUE(test_rmdir(dir));
 }
 
+TEST(replace_swaps_the_whole_file_and_keeps_a_backup) {
+    uint8_t buf[REC];
+    uint8_t raw[64];
+    RecFile rf;
+
+    ASSERT_TRUE(test_tmpdir(DIR_NAME, dir));
+    ASSERT_EQ_INT(FFS_OK, recfile_replace(PATH, "FFST", REC, bytes("AAAABBBB"), 2));
+    ASSERT_EQ_INT(-1, read_raw(BACKUP_PATH, raw, sizeof(raw)));
+    ASSERT_EQ_INT(FFS_OK, recfile_replace(PATH, "FFST", REC, bytes("CCCC"), 1));
+    ASSERT_EQ_INT(24, read_raw(BACKUP_PATH, raw, sizeof(raw)));
+    ASSERT_EQ_INT(FFS_OK, recfile_replace(PATH, "FFST", REC, bytes("DDDDEEEEFFFF"), 3));
+    ASSERT_EQ_INT(20, read_raw(BACKUP_PATH, raw, sizeof(raw)));
+    ASSERT_EQ_INT(-1, read_raw(TEMP_PATH, raw, sizeof(raw)));
+
+    ASSERT_EQ_INT(FFS_OK, open_test(&rf));
+    ASSERT_EQ_INT(3, recfile_count(&rf));
+    ASSERT_EQ_INT(FFS_OK, recfile_read(&rf, 2, buf));
+    ASSERT_EQ_MEM("FFFF", buf, REC);
+    recfile_close(&rf);
+    ASSERT_TRUE(test_rmdir(dir));
+}
+
+/* An open file cannot be renamed on Windows, so the replace fails half-way. */
+TEST(failed_replace_keeps_the_old_file) {
+    uint8_t buf[REC];
+    RecFile rf;
+
+    ASSERT_TRUE(make_three(&rf));
+    ASSERT_EQ_INT(FFS_ERR_IO, recfile_replace(PATH, "FFST", REC, bytes("DDDD"), 1));
+    recfile_close(&rf);
+    ASSERT_EQ_INT(FFS_OK, open_test(&rf));
+    ASSERT_EQ_INT(3, recfile_count(&rf));
+    ASSERT_EQ_INT(FFS_OK, recfile_read(&rf, 0, buf));
+    ASSERT_EQ_MEM("AAAA", buf, REC);
+    recfile_close(&rf);
+    ASSERT_TRUE(test_rmdir(dir));
+}
+
 /* Swapping in a read-only or write-only stream makes the disk operations fail. */
 TEST(failed_disk_operations_are_reported) {
     uint8_t buf[REC];
@@ -183,5 +222,7 @@ void suite_recfile(void) {
     RUN_TEST(records_survive_reopening);
     RUN_TEST(index_past_the_end_is_not_found);
     RUN_TEST(damaged_files_are_refused_and_left_alone);
+    RUN_TEST(replace_swaps_the_whole_file_and_keeps_a_backup);
+    RUN_TEST(failed_replace_keeps_the_old_file);
     RUN_TEST(failed_disk_operations_are_reported);
 }
