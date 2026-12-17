@@ -61,7 +61,7 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 | 4 | US-004 | Result codes, string helpers, error log | E1 | Enabler | S | 003 | DONE | 2026-12-17 |
 | 5 | US-005 | Money: format, parse, VAT | E1 | Enabler | S | 004 | DONE | 2026-12-17 |
 | 6 | US-006 | Dates, times and an injectable clock | E1 | Enabler | S | 004 | DONE | 2026-12-17 |
-| 7 | US-007 | Binary codec (little-endian) | E1 | Enabler | XS | 004 | TODO | |
+| 7 | US-007 | Binary codec (little-endian) | E1 | Enabler | XS | 004 | DONE | 2026-12-17 |
 | 8 | US-008 | Generic fixed-record file (recfile) | E2 | Enabler | M | 006, 007 | TODO | |
 | 9 | US-009 | Menu file with first-run seed | E2 | Feature | S | 008 | TODO | |
 | 10 | US-010 | Order and ticket numbering (SEQ.DAT) | E2 | Feature | S | 008 | TODO | |

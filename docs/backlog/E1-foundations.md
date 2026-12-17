@@ -64,7 +64,7 @@ As the developer, I want to write and read integers and fixed strings byte by by
 so that data files have the same layout on every compiler and never depend on struct padding.
 
 **Acceptance criteria**
-- [ ] AC1: `codec_put_u8/u16/u32/i32(uint8_t *buf, size_t *pos, value)` and the matching `codec_get_*` advance `*pos`.
-- [ ] AC2: `codec_put_u32(buf,&p,0x12345678)` gives bytes `78 56 34 12`. `i32` value `-1` gives `FF FF FF FF` and round-trips.
-- [ ] AC3: `codec_put_str(buf,&p,"Cola",24)` writes exactly 24 bytes, zero-filled. `codec_get_str` always NUL-terminates, even if the source bytes have no NUL.
-- [ ] AC4: Tests in `test_codec.c`.
+- [x] AC1: `codec_put_u8/u16/u32/i32(uint8_t *buf, size_t *pos, value)` and the matching `codec_get_*` advance `*pos`.
+- [x] AC2: `codec_put_u32(buf,&p,0x12345678)` gives bytes `78 56 34 12`. `i32` value `-1` gives `FF FF FF FF` and round-trips.
+- [x] AC3: `codec_put_str(buf,&p,"Cola",24)` writes exactly 24 bytes, zero-filled. `codec_get_str` always NUL-terminates, even if the source bytes have no NUL.
+- [x] AC4: Tests in `test_codec.c`.

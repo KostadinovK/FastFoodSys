@@ -82,7 +82,7 @@ CLAUDE.md states the chosen toolchain.
 - [x] `datetime`: pack/unpack, `dt_is_valid_date`, `dt_add_days(yyyymmdd, n)` (month/leap-year aware),
       `dt_minutes_between(d1,t1,d2,t2)`, `dt_format_date` (`DD.MM.YYYY`), `dt_parse_date`, `dt_days_in_month`.
 - [x] `clock`: `clock_now(&date,&time)` using `time()`/`localtime()`. `clock_set_fixed(d,t)` / `clock_clear_fixed()`.
-- [ ] `codec`: put/get u8, u16, u32, i32 (LE), `codec_put_str(buf,&pos,s,N)` / `codec_get_str`.
+- [x] `codec`: put/get u8, u16, u32, i32 (LE), `codec_put_str(buf,&pos,s,N)` / `codec_get_str`.
 - [x] `strutil`: `str_copy` (always NUL-terminates), `str_pad_right`, `str_center`, `str_truncate_ellipsis`.
 - [x] `log`: `log_error(fmt, ...)` appends `yyyy-mm-dd hh:mm:ss message` to `DATA/FFS.LOG`.
 
