@@ -90,7 +90,7 @@ CLAUDE.md states the chosen toolchain.
 31.12 -> 01.01, `20261231 + 1`.
 
 ## Phase 2: Storage (file backend)
-- [ ] `recfile`: `recfile_open(path, magic, rec_size, create_if_missing, &rf)`, `recfile_count`,
+- [x] `recfile`: `recfile_open(path, magic, rec_size, create_if_missing, &rf)`, `recfile_count`,
       `recfile_read(i, buf)`, `recfile_write(i, buf)`, `recfile_append(buf)` (protocol DATA_STORAGE §5), `recfile_close`.
 - [ ] Encoders/decoders: `menu_encode/decode` (32 B), `seq_encode/decode` (12 B), `order_encode/decode` (568 B).
 - [ ] `store_file.c` implementing every `Store` function. Month-file routing by `paid_date`.
@@ -223,3 +223,5 @@ CSV export of reports · multi-terminal over a shared network drive with record 
 | 2026-12-17 | `money_format` writes an empty string if the buffer is too small | A cut-off amount would look like a different, valid one |
 | 2026-12-17 | `dt_parse_date` / `dt_parse_month` need the exact shape `DD.MM.YYYY` / `MM.YYYY` with leading zeros; years 1000-9999 | Simplest rule; keeps every packed date 8 digits long |
 | 2026-12-17 | `dt_minutes_between` uses wall-clock time and ignores daylight-saving changes | Records store local time only; affects one hour on two nights a year |
+| 2026-12-17 | `recfile_open` creates a file under a temporary name (`MENU.DA$`) and renames it, and only if the system says the file does not exist | A crash or full disk never leaves a half-made `.DAT` file, and an unreadable file is never overwritten |
+| 2026-12-17 | Record files are opened unbuffered | A failed write must not reach the disk later on close; 20 000 order reads still take well under 0.1 s |

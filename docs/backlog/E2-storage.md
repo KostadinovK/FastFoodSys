@@ -13,12 +13,12 @@ As the developer, I want one module that handles "16-byte header plus N fixed-si
 so that menu, sequence and order files all share the same safe file code.
 
 **Acceptance criteria**
-- [ ] AC1: `recfile_open(path, magic, rec_size, create_if_missing, &rf)`. A missing file is created with a valid header (version 1, count 0) when allowed. Otherwise it returns `FFS_ERR_NOT_FOUND`.
-- [ ] AC2: `recfile_count`, `recfile_read(rf, i, buf)`, `recfile_write(rf, i, buf)` (in place), `recfile_append(rf, buf)` and `recfile_close`. Files are opened in binary mode (`"r+b"`/`"w+b"`).
-- [ ] AC3: Append follows DATA_STORAGE §5: write the record, `fflush`, update the header count, `fflush`.
-- [ ] AC4: Reading index >= count gives `FFS_ERR_NOT_FOUND`. A failed `fread`/`fwrite`/`fseek` gives `FFS_ERR_IO`.
-- [ ] AC5: **Given** a file with wrong magic, version or record size, **then** open returns `FFS_ERR_CORRUPT`.
-- [ ] AC6: Tests in `test_recfile.c` using `tests/tmp/`.
+- [x] AC1: `recfile_open(path, magic, rec_size, create_if_missing, &rf)`. A missing file is created with a valid header (version 1, count 0) when allowed. Otherwise it returns `FFS_ERR_NOT_FOUND`.
+- [x] AC2: `recfile_count`, `recfile_read(rf, i, buf)`, `recfile_write(rf, i, buf)` (in place), `recfile_append(rf, buf)` and `recfile_close`. Files are opened in binary mode (`"r+b"`/`"w+b"`).
+- [x] AC3: Append follows DATA_STORAGE §5: write the record, `fflush`, update the header count, `fflush`.
+- [x] AC4: Reading index >= count gives `FFS_ERR_NOT_FOUND`. A failed `fread`/`fwrite`/`fseek` gives `FFS_ERR_IO`.
+- [x] AC5: **Given** a file with wrong magic, version or record size, **then** open returns `FFS_ERR_CORRUPT`.
+- [x] AC6: Tests in `test_recfile.c` using `tests/tmp/`.
 
 ---
 

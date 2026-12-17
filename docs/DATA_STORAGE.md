@@ -107,7 +107,7 @@ Add compile-time checks: `#define ORDER_REC_SIZE 568`, and a unit test that enco
 
 **Append (new order):**
 1. `fseek(16 + count * 568)`, write the 568-byte record, `fflush`.
-2. Rewrite header `record_count = count + 1`, `fflush`.
+2. Rewrite header `record_count = count + 1` (only those 4 bytes), `fflush`.
 3. A crash between 1 and 2 leaves a complete but uncounted record. It is simply overwritten next time.
    No earlier record is ever touched.
 
@@ -118,6 +118,8 @@ A record is written in one `fwrite` call from a prepared buffer, so the window f
 - Check magic, version and record_size. A mismatch means `FFS_ERR_CORRUPT`, which is fatal and shows the file name.
 - `file_size < 16 + count * size` means `FFS_ERR_CORRUPT` (truncated file).
 - `file_size > 16 + count * size` is OK: trailing bytes from an interrupted append are ignored.
+- A new file is written as `*.DA$` (header only) and then renamed, so a half-made `.DAT` file never exists.
+  A leftover `*.DA$` can be deleted safely.
 - Missing `MENU.DAT` means seed it. Missing `SEQ.DAT` means create it, after scanning all `ORD*.DAT`
   for the maximum `order_id` so IDs never repeat. A missing month file is created on the first append.
 

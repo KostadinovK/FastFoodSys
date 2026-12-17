@@ -9,6 +9,7 @@ void suite_clock(void);
 void suite_log(void);
 void suite_money(void);
 void suite_codec(void);
+void suite_recfile(void);
 
 int main(void) {
     RUN_SUITE(suite_harness);
@@ -19,5 +20,6 @@ int main(void) {
     RUN_SUITE(suite_log);
     RUN_SUITE(suite_money);
     RUN_SUITE(suite_codec);
+    RUN_SUITE(suite_recfile);
     return test_summary() == 0 ? 0 : 1;
 }
