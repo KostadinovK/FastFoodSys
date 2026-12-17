@@ -54,7 +54,7 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 | # | ID | Title | Epic | Type | Size | Depends on | Status | Done |
 |---|----|-------|------|------|------|------------|--------|------|
 | 1 | US-001 | Install and verify the C toolchain | E0 | Enabler | XS | - | DONE | 2026-12-17 |
-| 2 | US-002 | Project skeleton and build scripts | E0 | Enabler | S | 001 | TODO | |
+| 2 | US-002 | Project skeleton and build scripts | E0 | Enabler | S | 001 | DONE | 2026-12-17 |
 | 3 | US-003 | Unit-test harness | E0 | Enabler | XS | 002 | TODO | |
 | 4 | US-004 | Result codes, string helpers, error log | E1 | Enabler | S | 003 | TODO | |
 | 5 | US-005 | Money: format, parse, VAT | E1 | Enabler | S | 004 | TODO | |

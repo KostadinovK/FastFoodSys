@@ -33,12 +33,12 @@ As the developer, I want the folder layout, a `Makefile` and a `build.bat` in pl
 so that every later story only adds code and never fights the build.
 
 **Acceptance criteria**
-- [ ] AC1: Folders `src/util`, `src/store`, `src/core`, `src/app`, `src/ui`, `tests/`, `tools/` exist as in ARCHITECTURE §2. Modules are added by their own stories, not as empty stubs now.
-- [ ] AC2: `Makefile` has targets `all`, `test`, `asan`, `clean`. It detects Windows (`OS=Windows_NT`) and compiles `term_win32.c` there and `term_ansi.c` elsewhere, once those files exist. Objects go to `obj/`, binaries to `bin/`.
-- [ ] AC3: `build.bat` uses `cl` if it is on PATH (`/W4 /WX /std:c11 /nologo`), otherwise calls `mingw32-make`. Arguments: none, `test`, `clean`.
-- [ ] AC4: `src/main.c` prints `FastFoodSys v0.0` and returns 0. **When** I run `mingw32-make` and then `bin\FFS.EXE` (`bin/ffs` on Linux), **then** that line is printed.
-- [ ] AC5: `.gitignore` gains `bin/ obj/ DATA/ data/ RECEIPTS/ receipts/ REPORTS/ reports/ BACKUP/ FFS.INI tests/tmp/`.
-- [ ] AC6: `mingw32-make clean` removes `bin/` and `obj/`.
+- [x] AC1: Folders `src/util`, `src/store`, `src/core`, `src/app`, `src/ui`, `tests/`, `tools/` exist as in ARCHITECTURE §2. Modules are added by their own stories, not as empty stubs now.
+- [x] AC2: `Makefile` has targets `all`, `test`, `asan`, `clean`. It detects Windows (`OS=Windows_NT`) and compiles `term_win32.c` there and `term_ansi.c` elsewhere, once those files exist. Objects go to `obj/`, binaries to `bin/`.
+- [x] AC3: `build.bat` uses `cl` if it is on PATH (`/W4 /WX /std:c11 /nologo`), otherwise calls `mingw32-make`. Arguments: none, `test`, `clean`.
+- [x] AC4: `src/main.c` prints `FastFoodSys v0.0` and returns 0. **When** I run `mingw32-make` and then `bin\FFS.EXE` (`bin/ffs` on Linux), **then** that line is printed.
+- [x] AC5: `.gitignore` gains `bin/ obj/ DATA/ data/ RECEIPTS/ receipts/ REPORTS/ reports/ BACKUP/ FFS.INI tests/tmp/`.
+- [x] AC6: `mingw32-make clean` removes `bin/` and `obj/`.
 
 ---
 

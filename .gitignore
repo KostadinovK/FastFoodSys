@@ -50,3 +50,16 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# FastFoodSys build output and runtime data
+bin/
+obj/
+DATA/
+data/
+RECEIPTS/
+receipts/
+REPORTS/
+reports/
+BACKUP/
+FFS.INI
+tests/tmp/

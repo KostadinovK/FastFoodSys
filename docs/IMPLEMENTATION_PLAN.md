@@ -64,14 +64,14 @@ This needs admin rights (UAC prompt) and 2-6 GB. After installing, builds must r
 CLAUDE.md states the chosen toolchain.
 
 ## Phase 0: Scaffold
-- [ ] Create the folder layout from ARCHITECTURE §2 (empty `.c/.h` stubs with header guards are fine).
-- [ ] `Makefile`: targets `all` (`bin/ffs[.exe]`), `test` (`bin/ffs_tests`, then run it), `asan`, `clean`.
+- [x] Create the folder layout from ARCHITECTURE §2 (empty `.c/.h` stubs with header guards are fine).
+- [x] `Makefile`: targets `all` (`bin/ffs[.exe]`), `test` (`bin/ffs_tests`, then run it), `asan`, `clean`.
       Autodetect Windows (`OS=Windows_NT`): use `term_win32.c`, otherwise `term_ansi.c`.
-- [ ] `build.bat`: if `cl` is on PATH, compile with MSVC (`/W4 /WX /std:c11 /nologo /Fe:bin\FFS.EXE`),
+- [x] `build.bat`: if `cl` is on PATH, compile with MSVC (`/W4 /WX /std:c11 /nologo /Fe:bin\FFS.EXE`),
       otherwise call `mingw32-make`. Arguments: `test`, `clean`.
 - [ ] `tests/test.h` mini framework + `tests/test_main.c` that runs all suites and returns non-zero on failure.
-- [ ] `.gitignore` additions: `bin/ obj/ data/ DATA/ receipts/ RECEIPTS/ reports/ REPORTS/ BACKUP/ FFS.INI tests/tmp/`.
-- [ ] `main.c` prints "FastFoodSys v0.0" and exits 0.
+- [x] `.gitignore` additions: `bin/ obj/ data/ DATA/ receipts/ RECEIPTS/ reports/ REPORTS/ BACKUP/ FFS.INI tests/tmp/`.
+- [x] `main.c` prints "FastFoodSys v0.0" and exits 0.
 
 **Accept:** `make && make test` (and `build.bat`, `build.bat test`) succeed with 0 warnings. One dummy test passes.
 
@@ -211,3 +211,6 @@ CSV export of reports · multi-terminal over a shared network drive with record 
 | 2026-12-17 | Flat binary files default, MSSQL optional Phase 8 | Retro authenticity, zero dependencies |
 | 2026-12-17 | Toolchain: GCC (MinGW-w64, WinLibs) via winget by default; MSVC only on request | No compiler on the machine; lightest install, same flags as Linux |
 | 2026-12-17 | Installed GCC 16.2.0 + GNU Make 4.4.1 from winget package `BrechtSanders.WinLibs.POSIX.UCRT` (no LLVM variant) | Matches the planned UCRT/x86_64/POSIX build; Clang is not needed |
+| 2026-12-17 | Platform source files are selected by suffix (`*_win32.c` vs `*_ansi.c`/`*_posix.c`) in `Makefile` and `build.bat` | New platform files need no build changes |
+| 2026-12-17 | `make asan` stops with an error on Windows | MinGW GCC has no AddressSanitizer; it must run on Linux |
+| 2026-12-17 | Empty folders are kept in git with `.gitkeep` until their first module arrives | US-002 AC1 wants the folders but no empty stubs |
