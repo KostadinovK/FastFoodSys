@@ -11,7 +11,7 @@ flowchart TB
         widgets[widgets]
         term["term.h<br/>(back buffer)"]
         term_win32["term_win32.c<br/>Win32 Console API"]
-        term_ansi["term_ansi.c<br/>ANSI + termios"]
+        term_ansi["term_ansi.c<br/>optional, Linux"]
     end
 
     subgraph APP["App layer  (src/app)"]

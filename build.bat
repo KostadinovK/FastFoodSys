@@ -43,10 +43,6 @@ cl %CL_FLAGS% /Foobj\msvc\ /Fe:bin\FFS.EXE src\main.c !SRCS!
 exit /b %errorlevel%
 
 :msvc_test
-if not exist tests\*.c (
-    echo No tests yet.
-    exit /b 0
-)
 cl %CL_FLAGS% /Foobj\msvc\ /Fe:bin\ffs_tests.exe tests\*.c !SRCS!
 if errorlevel 1 exit /b 1
 bin\ffs_tests.exe

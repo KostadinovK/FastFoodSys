@@ -33,7 +33,7 @@ so that two copies can never write over each other and I never lose data silentl
 - [ ] AC2: **Given** the lock exists, **then** the message "FastFoodSys is already running (started 17.12.2026 08:01). Use --force-unlock if it crashed." and exit code 3.
 - [ ] AC3: `--force-unlock` removes a stale lock after a Y/N confirm.
 - [ ] AC4: **Given** a corrupt data file, **then** the fatal screen from UI_SCREENS §10 names the file and reason, and the program exits with code 2 after a key press.
-- [ ] AC5: The exclusive-create code is isolated in a small platform helper (`platform_win32.c` / `platform_posix.c`).
+- [ ] AC5: The exclusive-create code is isolated in a small platform helper (`platform_win32.c`).
 
 ---
 
@@ -99,7 +99,7 @@ so that reports can be demonstrated and their speed proven before opening day.
 ---
 
 ## US-041 Full business-day acceptance test (release v1.0)
-**Type** Feature · **Size** S · **Depends on** US-001 to US-040 · **Refs** all docs, `docs/MANUAL_TEST.md`
+**Type** Feature · **Size** S · **Depends on** US-001 to US-040 (except optional US-024) · **Refs** all docs, `docs/MANUAL_TEST.md`
 
 **Story**
 As Georgi the owner, I want to walk through a full day at the counter on a fresh install,
@@ -108,7 +108,7 @@ so that I can sign off v1.0 for opening day.
 **Acceptance criteria**
 - [ ] AC1: `docs/MANUAL_TEST.md` is complete: fresh clone, then build, first start (menu seeded, FFS.INI created), 10 orders mixed cash/card, tracking of all of them (one cancelled, one left open), find and reprint, Z-report, monthly report, backup, exit, restart (numbering continues), second instance refused.
 - [ ] AC2: Every expected value in the script is written down beforehand (totals, counts, most/least) and matches.
-- [ ] AC3: Zero compiler warnings on the Windows toolchain. All tests green. `make asan` clean on Linux/WSL if available.
+- [ ] AC3: Zero compiler warnings on the Windows toolchain. All tests green. `mingw32-make analyze` clean.
 - [ ] AC4: README "Quick start" verified word for word. Version string `v1.0` in the title bar and `--version`.
 - [ ] AC5: All boards in `docs/backlog/README.md` and checkboxes in `IMPLEMENTATION_PLAN.md` are up to date.
 - [ ] AC6: The user runs the manual test and signs off. This is the only story whose final AC needs the user.

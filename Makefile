@@ -1,7 +1,9 @@
-# FastFoodSys: GCC / MinGW-w64 / Linux build
+# FastFoodSys: GCC / MinGW-w64 build. Windows is the supported platform;
+# the non-Windows branches are kept but untested.
 #
 #   make         build the program   (bin/FFS.EXE, or bin/ffs on POSIX)
 #   make test    build and run the unit tests
+#   make analyze check all code with the GCC static analyser
 #   make asan    run the unit tests under ASan + UBSan (Linux only)
 #   make clean   remove bin/ and obj/
 #
@@ -41,7 +43,7 @@ TEST_SRCS := $(wildcard tests/*.c)
 OBJS      := $(SRCS:%.c=$(OBJ)/%.o)
 TEST_OBJS := $(filter-out $(OBJ)/src/main.o,$(OBJS)) $(TEST_SRCS:%.c=$(OBJ)/%.o)
 
-.PHONY: all test asan clean
+.PHONY: all objects test analyze asan clean
 
 all: $(APP)
 
@@ -57,13 +59,14 @@ $(OBJ)/%.o: %.c Makefile
 	$(MKDIR)
 	$(CC) $(FFS_CFLAGS) $(CFLAGS) -c -o $@ $<
 
-ifeq ($(TEST_SRCS),)
-test:
-	@echo No tests yet.
-else
 test: $(TEST_APP)
 	$(call RUN,$(TEST_APP))
-endif
+
+# -O1 keeps inlining low, which gives the analyser clearer code to follow.
+objects: $(OBJS) $(TEST_OBJS)
+
+analyze:
+	$(MAKE) objects OBJ=obj/analyze CFLAGS="-O1 -g -fanalyzer"
 
 ifeq ($(OS),Windows_NT)
 asan:

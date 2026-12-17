@@ -14,7 +14,7 @@ as you go. Estimated size is a rough guide for one developer, or one Claude Code
 | 1 | Util: money, datetime, clock, codec, strutil, log, result | S |
 | 2 | Storage: recfile + file backend + menu seed + sequence | M |
 | 3 | Core domain: cart, payment/finalise, tracking state machine, receipt | M |
-| 4 | Terminal layer + widgets (Win32 + ANSI) | M |
+| 4 | Terminal layer + widgets (Win32) | M |
 | 5 | Screens: main, order, payment, tracking, find | L |
 | 6 | Statistics + daily/monthly reports | M |
 | 7 | Config, lock file, help, polish, demo-data generator, backup | M |
@@ -58,7 +58,6 @@ This needs admin rights (UAC prompt) and 2-6 GB. After installing, builds must r
 
 **Rules for this phase**
 - Ask the user before every install command. Never disable security software or change system settings beyond PATH guidance.
-- Optional for Linux-side testing: if WSL is installed, `sudo apt install build-essential` there too. Not required.
 
 **Accept:** `gcc --version` (or `cl`) works in a fresh terminal. The smoke test prints `OK` with zero warnings.
 CLAUDE.md states the chosen toolchain.
@@ -69,7 +68,7 @@ CLAUDE.md states the chosen toolchain.
       Autodetect Windows (`OS=Windows_NT`): use `term_win32.c`, otherwise `term_ansi.c`.
 - [x] `build.bat`: if `cl` is on PATH, compile with MSVC (`/W4 /WX /std:c11 /nologo /Fe:bin\FFS.EXE`),
       otherwise call `mingw32-make`. Arguments: `test`, `clean`.
-- [ ] `tests/test.h` mini framework + `tests/test_main.c` that runs all suites and returns non-zero on failure.
+- [x] `tests/test.h` mini framework + `tests/test_main.c` that runs all suites and returns non-zero on failure.
 - [x] `.gitignore` additions: `bin/ obj/ data/ DATA/ receipts/ RECEIPTS/ reports/ REPORTS/ BACKUP/ FFS.INI tests/tmp/`.
 - [x] `main.c` prints "FastFoodSys v0.0" and exits 0.
 
@@ -129,13 +128,13 @@ CLAUDE.md states the chosen toolchain.
 - [ ] `term_win32.c`: `GetStdHandle`, `SetConsoleScreenBufferSize`/`SetConsoleWindowInfo` to 80x25 (best effort),
       hidden cursor, `WriteConsoleOutputA` from the back buffer, `ReadConsoleInputA` key mapping (arrows, F1-F12, Del, PgUp/Dn),
       and `WaitForSingleObject` for `term_getkey_timeout`.
-- [ ] `term_ansi.c`: raw mode via termios, ESC sequences for cursor/colour (16-colour SGR), parsing of
+- *(Optional, US-024, only if the user asks)* `term_ansi.c`: raw mode via termios, ESC sequences for cursor/colour (16-colour SGR), parsing of
       `ESC [ A`, `ESC O P` etc. into `KEY_*`, and `select()` for the timeout. Restore the terminal on exit and on SIGINT.
 - [ ] Back buffer with dirty-cell diffing in `term.c` (shared).
 - [ ] Widgets from UI_SCREENS §1, including `w_bigtext` digit font.
 - [ ] A `--demo-ui` flag shows a widget gallery screen for manual checks.
 
-**Accept:** the widget gallery renders correctly on Windows console and Linux terminal. No flicker
+**Accept:** the widget gallery renders correctly on the Windows console. No flicker
 when the clock ticks. The terminal is restored after exit and after Ctrl+C.
 
 ## Phase 5: Screens
@@ -187,7 +186,7 @@ when the clock ticks. The terminal is restored after exit and after Ctrl+C.
 - [ ] Performance check: a 20 000-order month report renders in < 2 s.
 
 **Accept:** fresh clone, then build, run, a full business day by the manual script, Z-report, month
-report, restart. Everything is consistent. Zero warnings. All tests green. ASan clean.
+report, restart. Everything is consistent. Zero warnings. All tests green. Static analyser clean.
 
 ## Phase 8 (optional): MSSQL via ODBC
 - [ ] `store_odbc.c` implementing `Store` with prepared statements and transactions (DATA_STORAGE §8).
@@ -214,3 +213,6 @@ CSV export of reports · multi-terminal over a shared network drive with record 
 | 2026-12-17 | Platform source files are selected by suffix (`*_win32.c` vs `*_ansi.c`/`*_posix.c`) in `Makefile` and `build.bat` | New platform files need no build changes |
 | 2026-12-17 | `make asan` stops with an error on Windows | MinGW GCC has no AddressSanitizer; it must run on Linux |
 | 2026-12-17 | Empty folders are kept in git with `.gitkeep` until their first module arrives | US-002 AC1 wants the folders but no empty stubs |
+| 2026-12-17 | Test framework adds `RUN_TEST(name)` and lives in `tests/test.c`; a failed assertion ends only its own test | Suites need a way to list tests; a test that is never listed fails the build (unused function) |
+| 2026-12-17 | `test_tmpdir` uses `<direct.h>`/`<io.h>` on Windows, not `<windows.h>` | Keeps the "`<windows.h>` only in `term_win32.c`" rule |
+| 2026-12-17 | The project is Windows-only: Linux dropped from the Definition of Done, US-024 optional, `mingw32-make analyze` (GCC `-fanalyzer`) replaces `make asan` as the memory check | Decided by the user: the POS only ever runs on Windows |

@@ -4,7 +4,8 @@
 - ISO **C99** subset that also compiles as C11 under MSVC (`/std:c11`). No VLAs, no compiler extensions,
   no `_Generic`, no C11 threads/atomics.
 - Allowed headers: the C standard library. `<windows.h>` only in `ui/term_win32.c` (and lock/backup helpers in a
-  `platform_win32.c` if needed). POSIX headers only in `ui/term_ansi.c` / `platform_posix.c`. ODBC headers only in `store/store_odbc.c`.
+  `platform_win32.c` if needed). No POSIX headers in `src/` (the project is Windows-only). ODBC headers only in `store/store_odbc.c`.
+  Tests: directory headers (`<direct.h>`, `<io.h>`, POSIX) only in `tests/test_tmpdir.c`.
 - Warnings are errors: `-Wall -Wextra -Wpedantic -Werror` / `/W4 /WX`.
 - MSVC: define `_CRT_SECURE_NO_WARNINGS` in the build, but still use bounded functions (`snprintf`, own `str_copy`).
 

@@ -34,7 +34,7 @@ Dependencies point **downwards only**. See [diagrams/architecture.md](diagrams/a
 FastFoodSys/
 |-- CLAUDE.md
 |-- README.md
-|-- Makefile                 GCC/MinGW/Linux build
+|-- Makefile                 GCC/MinGW build
 |-- build.bat                MSVC build (falls back to gcc if cl not found)
 |-- FFS.INI.sample           sample config (copied to FFS.INI on first run if missing)
 |-- docs/                    this documentation + diagrams/
@@ -68,7 +68,7 @@ FastFoodSys/
 |   `-- ui/
 |       |-- term.h           terminal INTERFACE (clear, goto, colour, putc/puts, read key)
 |       |-- term_win32.c     Win32 Console API implementation
-|       |-- term_ansi.c      ANSI escape + termios implementation (Linux/WSL)
+|       |-- term_ansi.c      OPTIONAL Linux implementation (US-024, not planned)
 |       |-- widgets.c/.h     frame, title bar, status bar, list box, input field, message box
 |       |-- scr_main.c       main menu
 |       |-- scr_order.c      new order / cart
@@ -78,8 +78,10 @@ FastFoodSys/
 |       |-- scr_report.c     daily + monthly report viewer
 |       `-- scr_help.c       F1 help
 `-- tests/
-    |-- test.h               tiny assert framework (macros, counters)
-    |-- test_main.c
+    |-- test.h, test.c       tiny assert framework (macros, counters)
+    |-- test_tmpdir.c        fresh temporary directories for tests (platform-specific)
+    |-- test_harness.c       tests of the framework itself
+    |-- test_main.c          runs all suites
     |-- test_money.c  test_datetime.c  test_codec.c
     |-- test_recfile.c  test_store_file.c
     |-- test_cart.c  test_payment.c  test_tracking.c
@@ -229,9 +231,9 @@ No half-finished orders on disk. The cart lives in RAM. Stats never have to filt
 
 **D5: Integer cents everywhere.**
 
-**D6: Win32 Console API + ANSI fallback behind `term.h`.**
-Native look and speed on Windows. The ANSI backend lets everything be developed and tested on
-Linux/WSL, including by Claude Code in a sandbox.
+**D6: Win32 Console API behind `term.h`.**
+Native look and speed on Windows, the only supported platform. The interface keeps `<windows.h>` out
+of the screens and lets tests use a fake backend. An ANSI backend for Linux stays possible (US-024, optional).
 
 **D7: Text builders return buffers.**
 `receipt_build()` / `report_build_day()` write into a `char buf[]` of lines. UI shows it, `fileio`
@@ -250,7 +252,7 @@ the process start can be overridden with `--force-unlock`.
   safe recovery cases.
 
 ## 8. Testing strategy
-- `tests/test.h`: a ~50-line macro framework (`TEST(name)`, `ASSERT_EQ_INT`, `ASSERT_EQ_STR`, a
+- `tests/test.h` + `test.c`: a tiny macro framework (`TEST(name)`, `RUN_TEST`, `RUN_SUITE`, `ASSERT_EQ_INT`, `ASSERT_EQ_STR`, a
   summary line, non-zero exit on failure).
 - Core and store are tested directly. Store tests use a temp directory (`tests/tmp/`) wiped per test.
 - Clock injection (`clock_set_fixed(20261217, 144100)`) makes ticket resets, month rollovers and

@@ -37,7 +37,9 @@ so that it feels like a real till.
 
 ---
 
-## US-024 ANSI terminal backend (Linux/WSL)
+## US-024 *(Optional)* ANSI terminal backend (Linux/WSL)
+> The project is Windows-only (decision of 2026-12-17). Skip this story unless the user asks for it.
+
 **Type** Enabler · **Size** S · **Depends on** US-022 · **Refs** ARCHITECTURE D6
 
 **Story**
@@ -53,7 +55,7 @@ so that I can develop and test without a Windows console.
 ---
 
 ## US-025 Retro widgets and widget gallery
-**Type** Enabler · **Size** M · **Depends on** US-023 or US-024 · **Refs** UI_SCREENS §1 (colours, widgets)
+**Type** Enabler · **Size** M · **Depends on** US-023 · **Refs** UI_SCREENS §1 (colours, widgets)
 
 **Story**
 As Maria the cashier, I want every screen to look and behave the same (title bar, key bar, boxes, messages),

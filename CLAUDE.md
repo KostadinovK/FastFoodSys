@@ -25,7 +25,7 @@ reopen the terminal or Claude app so it picks up the PATH. Ask the user before i
   ambiguous, mark it `BLOCKED (reason)` and ask.
 - `docs/IMPLEMENTATION_PLAN.md` phases group the stories (Phase P = US-001, Phase 0 = US-002/003, ...).
   Tick a phase's checkboxes when all its stories are done.
-- E8 (MSSQL, US-042 to US-044) is optional: start it only if the user explicitly asks.
+- E8 (MSSQL, US-042 to US-044) and US-024 (Linux terminal) are optional: skip them unless the user explicitly asks.
 - At the end of each phase: build with zero warnings, run all tests, tick the phase's checkboxes in
   `docs/IMPLEMENTATION_PLAN.md`, and summarise what was done.
 - If a spec is ambiguous, choose the simplest behaviour that satisfies it, implement it, and record the
@@ -39,11 +39,12 @@ winget package `BrechtSanders.WinLibs.POSIX.UCRT`. Use the `Windows/MinGW` comma
 ```
 Windows/MSVC : build.bat            build.bat test        build.bat clean
 Windows/MinGW: mingw32-make         mingw32-make test     mingw32-make clean
-Linux/WSL    : make                 make test             make clean
+Static check : mingw32-make analyze (GCC static analyser, MinGW only)
 ```
 - Compile flags: GCC/Clang `-std=c99 -Wall -Wextra -Wpedantic -Werror`; MSVC `/W4 /WX /std:c11`.
   (MSVC has no `/std:c99`; write C99 code that also compiles as C11. Do not use C11-only features.)
-- Output binary: `bin/FFS.EXE` (Windows) or `bin/ffs` (POSIX). Tests: `bin/ffs_tests`.
+- Output binary: `bin/FFS.EXE`. Tests: `bin/ffs_tests.exe`.
+- **The project is Windows-only.** Linux code paths in the build files are unsupported and need no testing.
 
 ## Hard rules
 - **Pure C, standard library only**, plus `<windows.h>` **only** inside `src/ui/term_win32.c`
@@ -59,7 +60,7 @@ Linux/WSL    : make                 make test             make clean
 - Keep `data/`, `receipts/`, `reports/`, `bin/`, `obj/` out of git (add to `.gitignore` in Phase 0).
 
 ## Definition of done (every phase)
-- Builds clean on at least one Windows toolchain and on Linux with zero warnings.
+- Builds clean on Windows with zero warnings.
 - `make test` / `build.bat test` passes.
-- No memory errors: on Linux run tests under `-fsanitize=address,undefined` (`make asan`).
+- No memory errors found by the static analyser: `mingw32-make analyze` is clean.
 - The phase's acceptance criteria in `docs/IMPLEMENTATION_PLAN.md` are met and ticked.

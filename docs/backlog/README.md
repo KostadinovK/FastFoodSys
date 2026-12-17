@@ -21,6 +21,7 @@
 ## How to work a story (process)
 
 1. Take the **first story on the board with status `TODO`** whose dependencies are all `DONE`.
+   Skip stories marked *(Optional)* unless the user asks for them.
 2. Set it to `IN PROGRESS` on the board.
 3. Read the story file and every document in its **Refs** line.
 4. Implement it. Write the tests named in the story **first or together with the code**.
@@ -37,6 +38,7 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 - [ ] All ACs pass. Unit tests exist for every core/util/store function touched.
 - [ ] Builds with **zero warnings** (`-Wall -Wextra -Wpedantic -Werror` / `/W4 /WX`).
 - [ ] Full test suite green (`mingw32-make test` or `build.bat test`).
+- [ ] Static analyser clean (`mingw32-make analyze`).
 - [ ] Follows `docs/CODING_STANDARDS.md` and the layering rules in `CLAUDE.md`.
 - [ ] Any change to file formats, headers or behaviour is reflected in `docs/` in the same change.
 - [ ] Board updated.
@@ -55,7 +57,7 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 |---|----|-------|------|------|------|------------|--------|------|
 | 1 | US-001 | Install and verify the C toolchain | E0 | Enabler | XS | - | DONE | 2026-12-17 |
 | 2 | US-002 | Project skeleton and build scripts | E0 | Enabler | S | 001 | DONE | 2026-12-17 |
-| 3 | US-003 | Unit-test harness | E0 | Enabler | XS | 002 | TODO | |
+| 3 | US-003 | Unit-test harness | E0 | Enabler | XS | 002 | DONE | 2026-12-17 |
 | 4 | US-004 | Result codes, string helpers, error log | E1 | Enabler | S | 003 | TODO | |
 | 5 | US-005 | Money: format, parse, VAT | E1 | Enabler | S | 004 | TODO | |
 | 6 | US-006 | Dates, times and an injectable clock | E1 | Enabler | S | 004 | TODO | |
@@ -76,8 +78,8 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 | 21 | US-021 | List open orders | E3 | Feature | S | 020 | TODO | |
 | 22 | US-022 | Screen buffer and terminal interface | E4 | Enabler | M | 003 | TODO | |
 | 23 | US-023 | Windows console backend | E4 | Enabler | M | 022 | TODO | |
-| 24 | US-024 | ANSI terminal backend (Linux/WSL) | E4 | Enabler | S | 022 | TODO | |
-| 25 | US-025 | Retro widgets and widget gallery | E4 | Enabler | M | 023 or 024 | TODO | |
+| 24 | US-024 | *(Optional)* ANSI terminal backend (Linux/WSL) | E4 | Enabler | S | 022 | TODO | |
+| 25 | US-025 | Retro widgets and widget gallery | E4 | Enabler | M | 023 | TODO | |
 | 26 | US-026 | Start-up and main menu | E5 | Feature | S | 025, 009 | TODO | |
 | 27 | US-027 | New Order screen | E5 | Feature | L | 026, 016 | TODO | |
 | 28 | US-028 | Payment screens: cash, card, confirmation | E5 | Feature | L | 027, 018, 019 | TODO | |
@@ -93,7 +95,7 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 | 38 | US-038 | Busiest hour and kitchen prep time | E7 | Feature | S | 033 | TODO | |
 | 39 | US-039 | End-of-day backup | E7 | Feature | XS | 033 | TODO | |
 | 40 | US-040 | Demo data generator and performance check | E7 | Enabler | S | 034 | TODO | |
-| 41 | US-041 | Full business-day acceptance test (release v1.0) | E7 | Feature | S | 001-040 | TODO | |
+| 41 | US-041 | Full business-day acceptance test (release v1.0) | E7 | Feature | S | 001-040 except 024 | TODO | |
 | 42 | US-042 | *(Optional)* MSSQL database schema | E8 | Enabler | XS | 041 | TODO | |
 | 43 | US-043 | *(Optional)* MSSQL storage backend via ODBC | E8 | Feature | L | 042 | TODO | |
 | 44 | US-044 | *(Optional)* Backend parity test and data import | E8 | Enabler | M | 043 | TODO | |

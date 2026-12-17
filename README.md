@@ -42,7 +42,7 @@ There is one role, the **Cashier**. The cashier can:
 |---|---|---|
 | Language | ISO **C99**, no third-party libraries | "Pure C", builds with MSVC or MinGW/GCC |
 | UI | Full-screen text UI, 80x25, keyboard only | Authentic 80s/90s POS feel |
-| Platform layer | Win32 Console API (primary), ANSI/POSIX fallback | Runs natively on Windows; tests and dev also work on Linux |
+| Platform layer | Win32 Console API, behind a small terminal interface | Windows-only; runs natively with no extra libraries |
 | Storage | **Fixed-length binary record files** (`MENU.DAT`, `ORDyyyymm.DAT`, `SEQ.DAT`) | This is how 80s/90s POS and dBase-era apps stored data. Zero dependencies, nothing to install |
 | MSSQL | Optional **later phase** via ODBC behind the same storage interface | Kept possible, but not required to run the system |
 | Money | Integer **cents** (`int32_t`), never floating point | No rounding bugs |
@@ -107,11 +107,8 @@ bin\FFS.EXE
 REM Windows, MinGW / GCC
 mingw32-make
 mingw32-make test
-```
-
-```sh
-# Linux / WSL (ANSI terminal backend, for development and tests)
-make && make test && ./bin/ffs
+mingw32-make analyze & REM GCC static analyser
+bin\FFS.EXE
 ```
 
 On first run the program creates `DATA\` with a seeded menu. Receipts go to
