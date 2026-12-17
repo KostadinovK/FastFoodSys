@@ -41,11 +41,12 @@ FastFoodSys/
 |-- src/
 |   |-- main.c               arg parsing, init, main loop, shutdown
 |   |-- util/
+|   |   |-- result.c/.h      FfsResult codes and their screen texts
 |   |   |-- money.c/.h       cents formatting/parsing, VAT calc
 |   |   |-- datetime.c/.h    yyyymmdd/hhmmss packing, diff in minutes, validation
 |   |   |-- clock.c/.h       clock_now(); clock_set_fixed() for tests
 |   |   |-- codec.c/.h       little-endian put/get u8/u16/u32/i32, fixed strings
-|   |   |-- strutil.c/.h     safe copy, pad, centre, trim
+|   |   |-- strutil.c/.h     safe copy, pad, centre, ellipsis
 |   |   `-- log.c/.h         append to DATA/FFS.LOG (errors only)
 |   |-- store/
 |   |   |-- store.h          the storage INTERFACE (struct of function pointers)
@@ -82,6 +83,7 @@ FastFoodSys/
     |-- test_tmpdir.c        fresh temporary directories for tests (platform-specific)
     |-- test_harness.c       tests of the framework itself
     |-- test_main.c          runs all suites
+    |-- test_result.c  test_strutil.c  test_log.c
     |-- test_money.c  test_datetime.c  test_codec.c
     |-- test_recfile.c  test_store_file.c
     |-- test_cart.c  test_payment.c  test_tracking.c

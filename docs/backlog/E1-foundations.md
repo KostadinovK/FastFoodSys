@@ -12,11 +12,11 @@ As the developer, I want one error-code type, safe string functions and an error
 so that every module reports problems the same way and no buffer can overflow.
 
 **Acceptance criteria**
-- [ ] AC1: `util/result.h` defines `FfsResult` exactly as in ARCHITECTURE §4.1. `ffs_result_str()` returns a short upper-case text for each code, e.g. `"DISK ERROR"`.
-- [ ] AC2: `str_copy(dst, n, src)` always NUL-terminates and returns whether the string was truncated.
-- [ ] AC3: `str_pad_right`, `str_pad_left`, `str_center(width)` and `str_truncate_ellipsis` ("Cheeseburger, Cola, Ap...") work for empty strings, exact width and over-long input.
-- [ ] AC4: `log_set_path(path)` and `log_error(fmt, ...)` append `yyyy-mm-dd hh:mm:ss message\n`. **Given** the log file is not writable, **then** `log_error` fails silently and never crashes.
-- [ ] AC5: Tests in `test_strutil.c` and `test_log.c`.
+- [x] AC1: `util/result.h` defines `FfsResult` exactly as in ARCHITECTURE §4.1. `ffs_result_str()` returns a short upper-case text for each code, e.g. `"DISK ERROR"`.
+- [x] AC2: `str_copy(dst, n, src)` always NUL-terminates and returns whether the string was truncated.
+- [x] AC3: `str_pad_right`, `str_pad_left`, `str_center(width)` and `str_truncate_ellipsis` ("Cheeseburger, Cola, Ap...") work for empty strings, exact width and over-long input.
+- [x] AC4: `log_set_path(path)` and `log_error(fmt, ...)` append `yyyy-mm-dd hh:mm:ss message\n`. **Given** the log file is not writable, **then** `log_error` fails silently and never crashes.
+- [x] AC5: Tests in `test_strutil.c` and `test_log.c`.
 
 ---
 

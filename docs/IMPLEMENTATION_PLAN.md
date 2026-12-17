@@ -75,7 +75,7 @@ CLAUDE.md states the chosen toolchain.
 **Accept:** `make && make test` (and `build.bat`, `build.bat test`) succeed with 0 warnings. One dummy test passes.
 
 ## Phase 1: Util
-- [ ] `result.h/.c`: `FfsResult` + `ffs_result_str`.
+- [x] `result.h/.c`: `FfsResult` + `ffs_result_str`.
 - [ ] `money`: `money_format(int32_t cents, char *buf, size_t n)` gives `"1 284.60"` (space as thousands separator, configurable);
       `money_parse("20", &c)`, `("20.5")`, `("20.50")` all OK; `("abc")`, `("-1")`, `("20.555")` give FFS_ERR_INVALID;
       `money_vat_included(total, bps)` with round half up.
@@ -83,8 +83,8 @@ CLAUDE.md states the chosen toolchain.
       `dt_minutes_between(d1,t1,d2,t2)`, `dt_format_date` (`DD.MM.YYYY`), `dt_parse_date`, `dt_days_in_month`.
 - [ ] `clock`: `clock_now(&date,&time)` using `time()`/`localtime()`. `clock_set_fixed(d,t)` / `clock_clear_fixed()`.
 - [ ] `codec`: put/get u8, u16, u32, i32 (LE), `codec_put_str(buf,&pos,s,N)` / `codec_get_str`.
-- [ ] `strutil`: `str_copy` (always NUL-terminates), `str_pad_right`, `str_center`, `str_truncate_ellipsis`.
-- [ ] `log`: `log_error(fmt, ...)` appends `yyyy-mm-dd hh:mm:ss message` to `DATA/FFS.LOG`.
+- [x] `strutil`: `str_copy` (always NUL-terminates), `str_pad_right`, `str_center`, `str_truncate_ellipsis`.
+- [x] `log`: `log_error(fmt, ...)` appends `yyyy-mm-dd hh:mm:ss message` to `DATA/FFS.LOG`.
 
 **Accept:** tests cover every function including edge cases: 0, negative, max values, 29.02 leap/non-leap,
 31.12 -> 01.01, `20261231 + 1`.
@@ -216,3 +216,5 @@ CSV export of reports · multi-terminal over a shared network drive with record 
 | 2026-12-17 | Test framework adds `RUN_TEST(name)` and lives in `tests/test.c`; a failed assertion ends only its own test | Suites need a way to list tests; a test that is never listed fails the build (unused function) |
 | 2026-12-17 | `test_tmpdir` uses `<direct.h>`/`<io.h>` on Windows, not `<windows.h>` | Keeps the "`<windows.h>` only in `term_win32.c`" rule |
 | 2026-12-17 | The project is Windows-only: Linux dropped from the Definition of Done, US-024 optional, `mingw32-make analyze` (GCC `-fanalyzer`) replaces `make asan` as the memory check | Decided by the user: the POS only ever runs on Windows |
+| 2026-12-17 | `util/clock` starts in US-004 with only `clock_now()`; the fixed clock and its tests stay in US-006 | `log_error` needs a timestamp, and time may only be read through `util/clock.h` |
+| 2026-12-17 | `log_error` writes nothing until `log_set_path` is called | Tests and early start-up must never create a real `DATA/` folder |
