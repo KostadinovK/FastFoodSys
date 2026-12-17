@@ -28,13 +28,13 @@ As Georgi the owner, I want every amount on screen, receipts and reports to be e
 so that the till always matches the report.
 
 **Acceptance criteria**
-- [ ] AC1: Money is `int32_t` cents. There is no `float`/`double` in `money.c`.
-- [ ] AC2: `money_format(128460, buf, n)` gives `"1 284.60"`, `money_format(5, ...)` gives `"0.05"` and `money_format(0, ...)` gives `"0.00"`. Negative values give `"-1.50"`.
-- [ ] AC3: `money_parse` accepts `"20"`, `"20.5"`, `"20.50"` and `" 20.50 "` (giving 2000/2050/2050/2050). It rejects `""`, `"abc"`, `"-1"`, `"20.555"`, `"1,5"` and values > 99999.99 with `FFS_ERR_INVALID`.
-- [ ] AC4: `money_vat_included(1400, 2000)` gives `233`. Rounding is half up, so `money_vat_included(6, 2000)` gives `1`. A rate of 0 gives 0.
-- [ ] AC5: `money_avg(total, count)` rounds half up and returns 0 for count 0.
-- [ ] AC6: Quick-cash helpers: `money_next_multiple(1401, 500)` gives 1500, and a value that is already a multiple stays unchanged.
-- [ ] AC7: All in `test_money.c`.
+- [x] AC1: Money is `int32_t` cents. There is no `float`/`double` in `money.c`.
+- [x] AC2: `money_format(128460, buf, n)` gives `"1 284.60"`, `money_format(5, ...)` gives `"0.05"` and `money_format(0, ...)` gives `"0.00"`. Negative values give `"-1.50"`.
+- [x] AC3: `money_parse` accepts `"20"`, `"20.5"`, `"20.50"` and `" 20.50 "` (giving 2000/2050/2050/2050). It rejects `""`, `"abc"`, `"-1"`, `"20.555"`, `"1,5"` and values > 99999.99 with `FFS_ERR_INVALID`.
+- [x] AC4: `money_vat_included(1400, 2000)` gives `233`. Rounding is half up, so `money_vat_included(6, 2000)` gives `1`. A rate of 0 gives 0.
+- [x] AC5: `money_avg(total, count)` rounds half up and returns 0 for count 0.
+- [x] AC6: Quick-cash helpers: `money_next_multiple(1401, 500)` gives 1500, and a value that is already a multiple stays unchanged.
+- [x] AC7: All in `test_money.c`.
 
 ---
 

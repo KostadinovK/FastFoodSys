@@ -5,11 +5,13 @@ void suite_harness(void);
 void suite_result(void);
 void suite_strutil(void);
 void suite_log(void);
+void suite_money(void);
 
 int main(void) {
     RUN_SUITE(suite_harness);
     RUN_SUITE(suite_result);
     RUN_SUITE(suite_strutil);
     RUN_SUITE(suite_log);
+    RUN_SUITE(suite_money);
     return test_summary() == 0 ? 0 : 1;
 }

@@ -42,7 +42,7 @@ FastFoodSys/
 |   |-- main.c               arg parsing, init, main loop, shutdown
 |   |-- util/
 |   |   |-- result.c/.h      FfsResult codes and their screen texts
-|   |   |-- money.c/.h       cents formatting/parsing, VAT calc
+|   |   |-- money.c/.h       cents formatting/parsing, VAT, average, rounding up
 |   |   |-- datetime.c/.h    yyyymmdd/hhmmss packing, diff in minutes, validation
 |   |   |-- clock.c/.h       clock_now(); clock_set_fixed() for tests
 |   |   |-- codec.c/.h       little-endian put/get u8/u16/u32/i32, fixed strings

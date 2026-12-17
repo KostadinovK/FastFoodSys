@@ -59,7 +59,7 @@ Story has a user value statement, numbered ACs, size, dependencies and doc refer
 | 2 | US-002 | Project skeleton and build scripts | E0 | Enabler | S | 001 | DONE | 2026-12-17 |
 | 3 | US-003 | Unit-test harness | E0 | Enabler | XS | 002 | DONE | 2026-12-17 |
 | 4 | US-004 | Result codes, string helpers, error log | E1 | Enabler | S | 003 | DONE | 2026-12-17 |
-| 5 | US-005 | Money: format, parse, VAT | E1 | Enabler | S | 004 | TODO | |
+| 5 | US-005 | Money: format, parse, VAT | E1 | Enabler | S | 004 | DONE | 2026-12-17 |
 | 6 | US-006 | Dates, times and an injectable clock | E1 | Enabler | S | 004 | TODO | |
 | 7 | US-007 | Binary codec (little-endian) | E1 | Enabler | XS | 004 | TODO | |
 | 8 | US-008 | Generic fixed-record file (recfile) | E2 | Enabler | M | 006, 007 | TODO | |

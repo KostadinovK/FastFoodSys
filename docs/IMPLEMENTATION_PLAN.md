@@ -76,7 +76,7 @@ CLAUDE.md states the chosen toolchain.
 
 ## Phase 1: Util
 - [x] `result.h/.c`: `FfsResult` + `ffs_result_str`.
-- [ ] `money`: `money_format(int32_t cents, char *buf, size_t n)` gives `"1 284.60"` (space as thousands separator, configurable);
+- [x] `money`: `money_format(int32_t cents, char *buf, size_t n)` gives `"1 284.60"` (space as thousands separator);
       `money_parse("20", &c)`, `("20.5")`, `("20.50")` all OK; `("abc")`, `("-1")`, `("20.555")` give FFS_ERR_INVALID;
       `money_vat_included(total, bps)` with round half up.
 - [ ] `datetime`: pack/unpack, `dt_is_valid_date`, `dt_add_days(yyyymmdd, n)` (month/leap-year aware),
@@ -218,3 +218,6 @@ CSV export of reports · multi-terminal over a shared network drive with record 
 | 2026-12-17 | The project is Windows-only: Linux dropped from the Definition of Done, US-024 optional, `mingw32-make analyze` (GCC `-fanalyzer`) replaces `make asan` as the memory check | Decided by the user: the POS only ever runs on Windows |
 | 2026-12-17 | `util/clock` starts in US-004 with only `clock_now()`; the fixed clock and its tests stay in US-006 | `log_error` needs a timestamp, and time may only be read through `util/clock.h` |
 | 2026-12-17 | `log_error` writes nothing until `log_set_path` is called | Tests and early start-up must never create a real `DATA/` folder |
+| 2026-12-17 | The thousands separator is always a space, not configurable | No story or `FFS.INI` key asks for it |
+| 2026-12-17 | `money_parse` rejects `"20."`, `".5"` and spaces inside the number | Simplest strict rule; a mistyped amount must never be guessed |
+| 2026-12-17 | `money_format` writes an empty string if the buffer is too small | A cut-off amount would look like a different, valid one |
